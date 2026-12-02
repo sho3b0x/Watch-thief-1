@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Watch Thief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#d6e3f7;--panel:#eaf1fc;--ink:#0d1f3f;--acc:#1d4ed8;--good:#2f8f3a;--bad:#b3261e;--mut:#4a5f86;--star:transparent;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1a3f;--panel:#112a5c;--ink:#eaf1ff;--acc:#ffd24a;--good:#6fdc7a;--bad:#ff6b61;--mut:#9db4e0;--star:#1f3d7a}}
+:root[data-theme="dark"]{--bg:#0a1a3f;--panel:#112a5c;--ink:#eaf1ff;--acc:#ffd24a;--good:#6fdc7a;--bad:#ff6b61;--mut:#9db4e0;--star:#1f3d7a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background-color:var(--bg);background-image:radial-gradient(var(--star) 1.5px,transparent 1.5px);background-size:34px 34px;color:var(--ink);font-family:'VT323','Courier New',monospace;font-size:22px;line-height:1.3}
+.wrap{max-width:620px;margin:0 auto;padding:16px}
+h1,h2,.top,.btn{font-family:'Press Start 2P','Courier New',monospace}
+h1{font-size:20px;line-height:1.5;margin:.4em 0;color:var(--acc)}
+h2{font-size:14px;line-height:1.6;color:var(--acc)}
+.c{text-align:center}
+.card{background:var(--panel);border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:14px;margin:12px 0}
+.top{display:flex;justify-content:space-between;gap:8px;font-size:10px;margin-bottom:12px}
+.stage{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:8px 0}
+.troll{width:112px;height:112px;flex:none;image-rendering:pixelated;display:block;margin:0 auto;animation:bob 1.6s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.troll{animation:none}}
+.say{flex:1 1 220px;background:var(--panel);border:4px solid var(--ink);padding:12px;min-height:84px}
+.mut{color:var(--mut);font-size:19px;margin:8px 0}
+.bar{height:16px;border:3px solid var(--ink);background:var(--panel);margin:6px 0 4px}
+.bar i{display:block;height:100%;width:40%;background:var(--acc);transition:width .4s}
+.row{display:flex;gap:10px;margin:14px 0}
+input{flex:1;min-width:0;font:inherit;font-size:22px;background:var(--panel);color:var(--ink);border:4px solid var(--ink);padding:8px 10px}
+.btn{display:inline-block;font-size:11px;line-height:1.4;padding:12px 14px;background:var(--acc);color:var(--bg);border:4px solid var(--ink);box-shadow:4px 4px 0 var(--ink);cursor:pointer;text-decoration:none}
+.btn.alt{background:var(--panel);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:22px;background:var(--panel);color:var(--ink);border:4px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:10px 12px;margin:10px 0 14px;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--acc);color:var(--bg)}
+.opt:disabled{cursor:default;color:var(--ink);background:var(--panel)}
+.opt.good{border-color:var(--good);box-shadow:4px 4px 0 var(--good)}
+.opt.bad{border-color:var(--bad);box-shadow:4px 4px 0 var(--bad)}
+.big{font-size:72px;line-height:1.2}
+#mute{padding:6px 10px;font-size:16px;line-height:1;box-shadow:2px 2px 0 var(--ink)}
+.scene{position:relative;height:200px;border:4px solid var(--ink);background:var(--panel);overflow:hidden;margin:12px 0}
+.scene>div{position:absolute;bottom:6px}
+.scene svg{display:block;image-rendering:pixelated;margin:0}
+.you svg,.tr svg{width:96px;height:96px}.wt svg{width:40px;height:40px}
+.scene .you{left:6%;animation:shk .2s steps(2) 2.6s 8}
+.scene .wt{left:calc(6% + 62px);bottom:30px;animation:wt 5s linear forwards}
+.scene .tr{left:110%;animation:tin 5s linear forwards}
+.scene .bub{top:8px;bottom:auto;background:var(--bg);border:3px solid var(--ink);padding:2px 8px;font-size:20px;opacity:0}
+.scene .b0{left:3%;animation:bb0 5s forwards}.scene .b1{left:30%;animation:bb1 5s forwards}.scene .b2{left:3%;animation:bb2 5s forwards}
+@keyframes shk{50%{transform:translateX(5px)}}
+@keyframes tin{0%,10%{left:110%}35%,62%{left:28%}100%{left:130%}}
+@keyframes wt{0%,40%{left:calc(6% + 62px);bottom:30px}48%,62%{left:calc(28% + 28px);bottom:40px}100%{left:calc(130% + 28px);bottom:40px}}
+@keyframes bb0{0%,28%{opacity:1}34%,100%{opacity:0}}
+@keyframes bb1{0%,42%{opacity:0}44%,60%{opacity:1}64%,100%{opacity:0}}
+@keyframes bb2{0%,66%{opacity:0}68%,100%{opacity:1}}
+</style>
+</head>
+<body>
+<div class="wrap"><div style="text-align:right"><button class="btn" id="mute" aria-label="Toggle sound">🔊</button></div><div id="app"></div></div>
+<script>
+const $=s=>document.querySelector(s),app=$('#app'),URL_='https://www.youtube.com/watch?v=_lLaUUeHwoo&list=RD_lLaUUeHwoo&start_radio=1';
+const sh=a=>[...a].sort(()=>Math.random()-.5),pk=a=>a[Math.floor(Math.random()*a.length)];
+const MA=['................','.....bbbbbb.....','...bbbbbbbbbb...','..bbggggggggbb..','.gggggggggggggg.','gggyyggggggyyggg','gggkkggggggkkggg','.gggggddddggggg.','.ggggggddgggggg.','.gggggggggggggg.','.ggkkkkkkkkkkgg.','.ggwkkkkkkkkwgg.','..gggggggggggg..','..bbbbbbbbbbbb..','.bbbbbbbbbbbbbb.','................'];
+const MB=['......x..x......','.......xx.......','.mmmmllllllmmmm.','mmmmmllllllmmmmm','mmmmmlkllklmmmmm','.mmmmllnnllmmmm.','..mm.lnnnnl.mm..','.....lkkkkl.....','.....llllll.....','....ssssssss....','...mssssssssm...','...mssssssssm...','....tttttttt....','....ssssssss....','....mmm..mmm....','....mmm..mmm....'];
+const MC=['.g............g.','.gg....hh....gg.','.gggggggggggggg.','.ggkkkggggkkkgg.','.ggwkwggggwkwgg.','.gggggggggggggg.','.ggggggddgggggg.','..ggkkkkkkkkgg..','...gwgghhggg....','......ghhg......','...gwwwwwwwwg...','..ggwwwwwwwwgg..','..ggwwwwwwwwgg..','....pppppppp....','....ppp..ppp....','...ggg....ggg...'];
+const MD=['....hhhhhhhh....','...hhhhhhhhhh...','..hhhhhhhhhhhh..','..hhhhhhhhhhhh..','.hhhhhhhhhhhhhh.','.hhhhhhhhhhhhhh.','.hhhhffffffhhhh.','.hhhffffffffhhh.','.hhhfkffffkfhhh.','..hhfffnnfffhh..','....fffkkfff....','....ffffffff....','..ff.ffttff.ff..','.....ffttff.....','.....ff..ff.....','....fff..fff....'];
+const SK=[{g:'#6bb04a',d:'#3d7a2e'},{g:'#4aa8a0',d:'#2b6e6a'},{g:'#8fa3b8',d:'#5a6f87'},{g:'#b9a84a',d:'#7d7030'}];
+const SPR=[
+{map:MA,pal:()=>({...pk(SK),w:'#f4efe1',k:'#1a1426',b:pk(['#7a4a22','#cfd3da','#c0392b','#e0b030'])})},
+{map:MB,pal:()=>({...pk([{l:'#c3c7cf',m:'#8f95a1'},{l:'#d9c3a0',m:'#a68a63'},{l:'#9fb7cf',m:'#6d86a3'}]),k:'#11131c',n:'#8a6a5c',s:pk(['#6f8f2c','#2f7fd1','#c0392b','#e0a020']),t:'#5a4321',x:'#9fc63b'})},
+{map:MC,pal:()=>({...pk(SK),w:'#f1efe6',k:'#10131c',h:'#d8d8d8',p:'#2f6fcf'})},
+{map:MD,pal:()=>({f:'#e3ad6d',n:'#c98a4b',k:'#17120f',t:'#e0607e',h:pk(['#2fd24a','#ff5fa2','#38b6ff','#ff9f1c','#ffe14d'])})}];
+const NAMES=['Grum','Gruk','Snorg','Bogwick','Murk','Gorbo','Thudd','Krag','Mossbeard','Grizzlefang','Nubb','Brakka','Slumgul','Wartnose','Dungwick','Ogg','Tuskin','Bramblegut','Skrunk','Moldrick','Gobnar','Mudtoe','Fennick','Zogwart','Hobnob'];
+const nm=t=>t.replaceAll('Grum',S.name);
+
+/* Sound effects (synthesized, no files) */
+let AC,mute=false;
+const SFX={grab:[[[900,.05],[450,.05],[1100,.1]],'square'],click:[[[660,.06]],'square'],start:[[[392,.1],[523,.1],[659,.16]],'square'],happy:[[[523,.08],[659,.08],[784,.14]],'square'],meh:[[[330,.14]],'triangle'],angry:[[[180,.16],[140,.26]],'sawtooth'],good:[[[659,.1],[880,.2]],'square'],bad:[[[220,.2],[165,.2],[110,.4]],'sawtooth'],sneak:[[[262,.12],[247,.12],[233,.12],[220,.3]],'triangle'],win:[[[523,.12],[659,.12],[784,.12],[1047,.45]],'square'],lose:[[[392,.2],[311,.2],[262,.2],[196,.5]],'triangle']};
+function play(n){if(mute)return;const[seq,type]=SFX[n];try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();let t=AC.currentTime;seq.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d);t+=d*.9})}catch(e){}}
+function troll(mad){return px(SPR[S.sp].map,S.pal,'troll',S.name+' the troll',mad)}
+function px(map,P,cls,lbl,mad){
+ const f=(x,y)=>(map[y]||'')[x]&&map[y][x]!=='.';let r='';
+ for(let y=-1;y<=16;y++)for(let x=-1;x<=16;x++)if(!f(x,y)&&(f(x+1,y)||f(x-1,y)||f(x,y+1)||f(x,y-1)))r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#0a0f1f"/>`;
+ map.forEach((row,y)=>[...row].forEach((c,x)=>{if(c!=='.')r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${c==='y'?(mad?'#e03a3a':'#f2d64b'):P[c]}"/>`}));
+ return `<svg class="${cls}" viewBox="-1 -1 18 18" shape-rendering="crispEdges" role="img" aria-label="${lbl}">${r}</svg>`}
+const WATCH=['......ssss......','......ssss......','.....ssssss.....','....cccccccc....','...cffffffffc...','..cffffffffffc..','..cffffkkffffc..','..cffffkkffffcc.','..cffffkkkkkfcc.','..cffffffffffc..','..cffffffffffc..','...cffffffffc...','....cccccccc....','.....ssssss.....','......ssss......','......ssss......'];
+const WP={s:'#8a4b1f',c:'#ffd24a',f:'#f6efd8',k:'#1a1426'};
+const MH=['....hhhhhhhh....','...hhhhhhhhhh...','...hhffffffhh...','...hfkffffkfh...','....ffffffff....','....fffmmfff....','.....ffffff.....','...bbbbbbbbbb...','..ffbbbbbbbbff..','..ffbbbbbbbbff..','..ffbbbbbbbbff..','...bbbbbbbbbb...','....bbbbbbbb....','....pppppppp....','....ppp..ppp....','....kkk..kkk....'];
+const HP={h:'#6b3f1d',f:'#f0c9a0',k:'#17120f',m:'#c0392b',b:'#2f6fcf',p:'#4a4a5a'};
+const one=a=>{let l;do{l=pk(a)}while(l===S.lp&&a.length>1);return S.lp=l};
+const OPEN=['HALT! This is Grum’s bridge, and Grum has your shiny watch. Say something. Say it nicely.','Well, well. A traveler! Grum is holding your watch hostage. Charm Grum.','Stop right there, shiny-wrist! Grum wants to hear you talk. Sweetly, mind.','Ahh, the watch-less one returns. Say hello to Grum. Or something. Anything.'];
+const EC=['“{w}”… Grum rolls that word around like a pebble.','Ooh, “{w}”. Grum will think about that while crushing things.','You say “{w}”, Grum hears “snack”. Anyway, go on.','“{w}”? Grum’s mother used to say that. Or sneeze.'];
+const NEXT=['Hmph. Lucky guess. Another one!','Grum is not impressed. Much. Next!','Correct?! Grum blinks. Try this one, clever-boots.','Beginner’s luck. Grum has more.'];
+const TL=['Last riddle! Grum is feeling honest today: it’s obviously “{b}”. Trust Grum.','Psst… between us trolls, the answer is “{b}”. Grum would never lie. Much.','Final one! Easy as pie. “{b}”, obviously. Don’t overthink it.','Grum whispers kindly: “{b}”. Grum is a very trustworthy troll.'];
+const LT=['Ha ha! Fell for it! Grum TRICKED you! The watch stays with Grum.','Too easy! Grum told you to trust him. Never trust a troll!','Hee hee hee! The obvious answer is never the answer. Grum keeps the watch.'];
+const LW=['Wrong! Hee hee! Grum keeps the watch.','Nope! Grum is wiggling with joy. The watch stays.','Oooh, so close! (Not close.) Grum keeps the watch.'];
+const WL=['Grum sniffles. “Fine. Take it. Grum is… a little proud of you.”','Grum wipes a single tear. “Go on, take it. Grum will find another watch to steal.”','Grum grumbles. “Smart one. Grum respects that. Slightly. Take it before Grum changes his mind.”'];
+function intro(){
+ const ts=[],go=()=>{ts.forEach(clearTimeout);talk()};
+ app.innerHTML=`<div class="scene" role="img" aria-label="A troll sneaks up and steals your watch"><div class="you">${px(MH,HP,'sp','You')}</div><div class="wt">${px(WATCH,WP,'sp','Your watch')}</div><div class="tr">${troll()}</div><div class="bub b0">Nice day for a stroll!</div><div class="bub b1">HEH HEH HEH!</div><div class="bub b2">MY WATCH!!</div></div><div class="c"><button class="btn alt" id="skip">SKIP ▶</button></div>`;
+ [[1000,'sneak'],[2200,'grab'],[3200,'angry']].forEach(([t,s])=>ts.push(setTimeout(()=>play(s),t)));
+ ts.push(setTimeout(go,5800));$('#skip').onclick=go;
+}
+
+/* Trivia: first answer is the correct one. Trick riddles end with the “bait” answer Grum pushes. */
+const POOL=[[
+['Which planet is nicknamed the Red Planet?','Mars','Venus','Jupiter','Mercury'],
+['What is the largest ocean on Earth?','Pacific Ocean','Atlantic Ocean','Indian Ocean','Arctic Ocean'],
+['Who wrote the play Romeo and Juliet?','William Shakespeare','Charles Dickens','Mark Twain','Jane Austen'],
+['In which country are the Great Pyramids of Giza?','Egypt','Mexico','Greece','Iraq']],[
+['Which chemical element has the symbol Au?','Gold','Silver','Aluminium','Argon'],
+['What is the smallest country in the world by area?','Vatican City','Monaco','San Marino','Liechtenstein'],
+['What is the capital city of Canada?','Ottawa','Toronto','Vancouver','Montreal'],
+['Which ancient wonder stood on the island of Pharos near Alexandria?','The Lighthouse','The Colossus','The Hanging Gardens','The Mausoleum']],[
+['Which element has atomic number 74?','Tungsten','Titanium','Tantalum','Technetium'],
+['Which 1648 agreement ended the Thirty Years’ War?','Peace of Westphalia','Treaty of Versailles','Congress of Vienna','Treaty of Utrecht'],
+['Who proved Fermat’s Last Theorem in the 1990s?','Andrew Wiles','Grigori Perelman','Terence Tao','John Nash'],
+['What is the deepest known point in Earth’s oceans?','Challenger Deep','Tonga Trench','Puerto Rico Trench','Sunda Deep']]];
+const TRICK=[
+['What is the capital of Australia?','Canberra','Sydney','Melbourne','Perth','Sydney'],
+['Measured from base to peak, which mountain is the tallest?','Mauna Kea','Mount Everest','K2','Kilimanjaro','Mount Everest'],
+['What is the largest desert on Earth?','The Antarctic Desert','The Sahara','The Arabian Desert','The Gobi','The Sahara'],
+['Cleopatra lived closer in time to which event?','The Apollo 11 Moon landing','Building of the Great Pyramid of Giza','Both are exactly equally far','Building of the Great Pyramid of Giza'],
+['How tall was Napoleon compared with the average Frenchman of his day?','About average','Far shorter than average','Over six feet tall','Under four feet tall','Far shorter than average']];
+
+/* Niceness scoring (runs right in the browser) */
+const re=w=>new RegExp('\\b('+w+')\\b','gi');
+const POL=re('please|thank|thanks|sorry|pardon|kindly|humbly|grateful|appreciate|majesty|sir|lord|apologi[sz]e'),
+NICE=re('kind|friend|great|wonderful|mighty|strong|brave|wise|handsome|magnificent|majestic|king|respect|honou?r|lovely|beautiful|awesome|amazing|noble|nice|generous|hello|greetings|hi|hey|good|cool|love'),
+BAD=re('stupid|dumb|idiot|ugly|smelly|stinky|stink|fat|hate|loser|trash|moron|worthless|pathetic|jerk|crap|damn|hell|suck|sucks|freak|gross|disgusting|rude|shut|liar|kill|fight|die|smash|destroy|punch'),
+DEM=re('gimme|give me|hand it over|or else|now|hurry|demand|immediately');
+const R={
+u2:['Grum’s armor of grumpiness is cracking! Keep going!','Never has a traveler spoken so finely. Grum needs a moment.','Grum’s ears are blushing. Do trolls even have blushing ears?','Ha! Flattery! Grum’s bridge has never heard such sweet words!','You’re the first traveler with manners. Grum is… blushing. Is green blushing?','Oooh, kind words! Grum’s heart grows three sizes. Maybe four.'],
+u1:['Mm. Passable. Grum has heard worse from goats.','That was almost kind. Almost. Grum is watching you.','Not bad, traveler. Grum’s left eyebrow is impressed.','Hmph. That wasn’t terrible. Go on.','Grum is listening. Barely. But listening.','Polite little one, aren’t you? Keep going.'],
+f:['Grum is picking his teeth while you talk. Say something louder.','…Grum fell asleep for a second. Try again.','Meh. Grum’s toenails are more interesting. Try harder.','Hm. Words. Grum has heard many words. Say better ones.','*scratches armpit* Is that all?','Grum is bored. Say something that isn’t boring.'],
+d:['Ooh, nasty! Grum remembers EVERYTHING. Everything.','Grum’s ears are on fire! Watch that tongue, traveler!','Is that how you talk to a troll? Bold. Foolish, but bold.','GRRR! Grum’s ears did not like that!','Rude! Grum will make your riddles EXTRA nasty!','Ho ho, a rude one! Grum crushes rude ones. Slowly.']};
+const D=['GENTLE','CUNNING','WICKED'];
+const INTRO=[['Grum likes you! Soft riddles for a friend. Don’t tell the other trolls.','Such nice words! Grum will go easy. Maybe. A little.'],['Grum doesn’t know you. Normal riddles, then. Fair, for a troll.','Hm, you’re okay-ish. Grum serves up regular riddles.'],['Grum did NOT enjoy your words. WICKED riddles for you! Hee hee!','Rude little traveler! Grum sharpens the nastiest riddles.']];
+let S;
+const reset=()=>{const k=Math.floor(Math.random()*SPR.length);S={mood:40,n:0,last:'',diff:0,qs:[],i:0,started:0,name:pk(NAMES),sp:k,pal:SPR[k].pal()}};
+
+function score(t){
+ const c=r=>Math.min((t.match(r)||[]).length,3),L=t.replace(/[^a-z]/gi,'');
+ let d=c(POL)*9+c(NICE)*6-c(BAD)*12-c(DEM)*7+(t.length>=20?2:0)-(t.length<3?2:0);
+ if(L.length>=5&&L.replace(/[^A-Z]/g,'').length/L.length>.7)d-=5;
+ const n=t.toLowerCase();if(n===S.last)d-=8;S.last=n;
+ return Math.max(-25,Math.min(25,d));
+}
+
+function title(){reset();app.innerHTML=`<div class="card c"><h1>THE WATCH THIEF</h1>${troll()}<p>A sneaky troll snatched your watch and scurried under his bridge. Sweet-talk him, then survive his three riddles to win it back.</p><button class="btn" id="go">START QUEST ▶</button></div>`;$('#go').onclick=()=>{play('start');intro()}}
+
+function sayIt(t){$('#say').textContent='“'+nm(t)+'”'}
+function mood(){const m=S.mood;$('#ml').textContent=m>=85?'DELIGHTED':m>=65?'CHARMED':m>=35?'WARY':m>=15?'GRUMPY':'FURIOUS';$('#mb').style.width=m+'%';$('#sp').innerHTML=troll(m<15)}
+
+function talk(){
+ app.innerHTML=`<div class="top"><span>UNDER THE BRIDGE</span><span id="cnt">WORDS 0/3</span></div><div class="stage"><div id="sp"></div><div class="say" id="say" aria-live="polite"></div></div><p class="mut" id="you">The nicer you are, the easier his riddles will be.</p><div>${S.name.toUpperCase()}’S MOOD: <b id="ml"></b></div><div class="bar"><i id="mb"></i></div><div class="row"><input id="in" maxlength="140" placeholder="Say something to Grum…" autocomplete="off"><button class="btn" id="send">SAY</button></div><button class="btn alt" id="ask" disabled>ASK FOR THE WATCH ▶</button>`;
+ sayIt(one(OPEN));mood();
+ $('#send').onclick=send;$('#ask').onclick=trial;$('#in').onkeydown=e=>{if(e.key==='Enter')send()};$('#in').focus();
+}
+
+function send(){
+ const el=$('#in'),t=el.value.trim();if(!t||S.n>=3)return;
+ const d=score(t);S.mood=Math.max(0,Math.min(100,S.mood+d));S.n++;el.value='';
+ $('#you').textContent='You said: '+t;
+ const k=d>=12?'u2':d>=4?'u1':d>-4?'f':'d',w=(t.match(/[a-z]{4,}/gi)||[]).sort((a,b)=>b.length-a.length)[0],ln=(w&&k!=='d'&&Math.random()<.35)?one(EC).replace('{w}',w):one(R[k]);sayIt(ln+(S.n>=3?' Enough chatter. Riddle time!':''));play(k==='u2'||k==='u1'?'happy':k==='f'?'meh':'angry');
+ $('#cnt').textContent='WORDS '+S.n+'/3';mood();$('#ask').disabled=false;
+ if(S.n>=3){el.disabled=true;$('#send').disabled=true;setTimeout(trial,2200)}
+}
+
+function trial(){
+ if(S.started)return;S.started=1;
+ S.diff=S.mood>=65?0:S.mood>=35?1:2;
+ S.qs=[...sh(POOL[S.diff]).slice(0,2),pk(TRICK)];S.i=0;ask();
+}
+
+function ask(){
+ const r=S.qs[S.i],last=S.i===2,a=last?r.slice(1,-1):r.slice(1,5),ok=a[0],bait=r[r.length-1];
+ const line=S.i===0?one(INTRO[S.diff]):last?one(TL).replace('{b}',bait):one(NEXT);
+ app.innerHTML=`<div class="top"><span>RIDDLE ${S.i+1}/3</span><span>${D[S.diff]}</span></div><div class="stage">${troll(S.mood<15)}<div class="say" aria-live="polite">“${nm(line)}”</div></div><div class="card"><b>${r[0]}</b></div><div id="opts"></div><div id="fb" class="c"></div>`;
+ play(last?'sneak':'click');sh(a).forEach(t=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>choose(b,t===ok);$('#opts').append(b)});
+}
+
+function choose(b,good){
+ document.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+ b.classList.add(good?'good':'bad');play(good?'good':'bad');b.textContent=(good?'✔ ':'✖ ')+b.textContent;
+ if(!good)return setTimeout(lose,1300);
+ if(S.i===2)return setTimeout(win,1000);
+ $('#fb').innerHTML='<button class="btn" id="nx">NEXT RIDDLE ▶</button>';$('#nx').onclick=()=>{S.i++;ask()};
+}
+
+function lose(){play('lose');
+ const t=one(S.i===2?LT:LW);
+ app.innerHTML=`<div class="card c"><h2>THE TROLL CACKLES</h2>${troll(true)}<p>“${nm(t)}”</p><button class="btn" id="again">TRY AGAIN ▶</button></div>`;
+ $('#again').onclick=()=>{reset();talk()};
+}
+
+function win(){play('win');
+ app.innerHTML=`<div class="card c">${px(WATCH,WP,'troll','Your watch')}<h2>YOU BEAT THE TROLL!</h2><p>${nm(one(WL))}</p><p><a class="btn" href="${URL_}" target="_blank" rel="noopener">CLICK HERE TO GET YOUR WATCH BACK ▶</a></p><p><button class="btn alt" id="give">GIVE YOUR WATCH BACK TO THE TROLL</button></p></div>`;
+ $('#give').onclick=title;
+}
+$('#mute').onclick=e=>{mute=!mute;e.currentTarget.textContent=mute?'🔇':'🔊';if(!mute)play('click')};
+title();
+</script>
+</body>
+</html>
